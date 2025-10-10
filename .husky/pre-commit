@@ -1,1 +1,31 @@
-npx lint-staged
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔒 STRICT PRE-COMMIT CHECKS"
+echo "=========================="
+
+# Kiểm tra có file nào được staged không
+if [ -z "$(git diff --cached --name-only)" ]; then
+    echo "❌ Không có file nào được staged để commit!"
+    echo "   Hãy dùng: git add <file> trước khi commit"
+    exit 1
+fi
+
+echo "📁 Files được staged:"
+git diff --cached --name-only | sed 's/^/   /'
+
+echo ""
+echo "🔍 Đang kiểm tra code quality..."
+
+# Chạy lint-staged với strict rules
+if ! npx lint-staged; then
+    echo ""
+    echo "❌ CODE QUALITY CHECK FAILED!"
+    echo "   Vui lòng sửa các lỗi trên trước khi commit"
+    echo "   Hoặc dùng: git commit --no-verify để bypass (không khuyến khích)"
+    exit 1
+fi
+
+echo ""
+echo "✅ Tất cả checks đều PASS!"
+echo "🚀 Sẵn sàng commit!"

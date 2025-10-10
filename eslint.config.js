@@ -19,12 +19,27 @@ module.exports = [
       },
     },
     rules: {
+      // Formatting - strict vừa phải
       indent: ['error', 2],
-      'linebreak-style': ['error', 'unix'],
       quotes: ['error', 'single'],
       semi: ['error', 'always'],
-      'no-unused-vars': 'warn',
-      'no-console': 'off',
+
+      // Code quality - STRICT
+      'no-unused-vars': 'error', // ERROR - không cho phép unused vars
+      'no-console': 'warn', // Warning cho console.log
+      'no-debugger': 'error', // ERROR - không cho phép debugger
+      'no-alert': 'error', // ERROR - không cho phép alert
+
+      // Best practices - moderate
+      eqeqeq: ['error', 'always'], // Bắt buộc === thay vì ==
+      curly: ['error', 'all'], // Bắt buộc {} cho if/else
+      'no-var': 'error', // Không cho phép var
+      'prefer-const': 'warn', // Khuyến khích const
+
+      // Relaxed rules
+      'no-trailing-spaces': 'off', // Prettier sẽ handle
+      'comma-dangle': 'off', // Prettier sẽ handle
+      'max-len': 'off', // Prettier sẽ handle
     },
   },
 ];

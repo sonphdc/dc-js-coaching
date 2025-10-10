@@ -1,0 +1,70 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# STRICT commit message validation
+commit_message=$(cat "$1")
+
+# Kiểm tra độ dài tổng thể
+if [ ${#commit_message} -gt 72 ]; then
+    echo "❌ Commit message quá dài! Tối đa 72 ký tự."
+    echo "   Hiện tại: ${#commit_message} ký tự"
+    echo "   Message: $commit_message"
+    exit 1
+fi
+
+# Kiểm tra format chính
+commit_regex='^(feat|fix|docs|style|refactor|test|chore|perf|ci|build)(\([a-z0-9-]+\))?: [A-Z].{10,50}'
+
+if ! echo "$commit_message" | grep -qE "$commit_regex"; then
+    echo "❌ Commit message KHÔNG ĐÚNG FORMAT!"
+    echo ""
+    echo "🔒 FORMAT STRICT: type(scope): Description"
+    echo ""
+    echo "📋 RULES STRICT:"
+    echo "   ✅ Type: feat|fix|docs|style|refactor|test|chore|perf|ci|build"
+    echo "   ✅ Scope: lowercase, numbers, hyphens only (optional)"
+    echo "   ✅ Description: Bắt đầu bằng chữ HOA, 10-50 ký tự"
+    echo "   ✅ Tổng độ dài: tối đa 72 ký tự"
+    echo ""
+    echo "📝 Các type được phép:"
+    echo "   feat:     Tính năng mới"
+    echo "   fix:      Sửa lỗi"
+    echo "   docs:     Cập nhật tài liệu"
+    echo "   style:    Format code (không ảnh hưởng logic)"
+    echo "   refactor: Refactor code"
+    echo "   test:     Thêm/sửa test"
+    echo "   chore:    Công việc maintenance"
+    echo "   perf:     Cải thiện performance"
+    echo "   ci:       Cập nhật CI/CD"
+    echo "   build:    Cập nhật build system"
+    echo ""
+    echo "✅ Ví dụ ĐÚNG:"
+    echo "   feat: Add user authentication system"
+    echo "   fix(auth): Resolve login validation issue"
+    echo "   docs: Update API documentation"
+    echo "   refactor(utils): Optimize data processing"
+    echo ""
+    echo "❌ Ví dụ SAI:"
+    echo "   add feature (thiếu type)"
+    echo "   feat: add feature (description không viết hoa)"
+    echo "   feat: add (quá ngắn)"
+    echo "   feat: add very long description that exceeds limit (quá dài)"
+    echo ""
+    echo "⚠️  Commit message hiện tại: '$commit_message'"
+    echo "   Độ dài: ${#commit_message} ký tự"
+    exit 1
+fi
+
+# Kiểm tra scope nếu có
+if echo "$commit_message" | grep -q '('; then
+    scope_regex='^[a-z0-9-]+$'
+    scope=$(echo "$commit_message" | sed -n 's/.*(\([^)]*\)).*/\1/p')
+    if ! echo "$scope" | grep -qE "$scope_regex"; then
+        echo "❌ Scope không hợp lệ: '$scope'"
+        echo "   Scope chỉ được chứa: chữ thường, số, dấu gạch ngang"
+        echo "   Ví dụ: auth, user-service, api-v2"
+        exit 1
+    fi
+fi
+
+echo "✅ Commit message hợp lệ!"
