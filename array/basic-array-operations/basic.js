@@ -1,3 +1,6 @@
+// CHECKOUT TO ANOTHER BRANCH TO START PRACTICE, RULE OF BRANCH NAME LEARNING/YOUR_NAME
+// IF DON'T FOLLOW UP, I WILL REMOVE YOUR BRANCH
+
 // let arr = [1, 2, 3, 4, 5];
 // console.log("Initial array:", arr);
 //
