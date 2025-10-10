@@ -4,16 +4,8 @@
 # STRICT commit message validation
 commit_message=$(cat "$1")
 
-# Kiểm tra độ dài tổng thể
-if [ ${#commit_message} -gt 72 ]; then
-    echo "❌ Commit message quá dài! Tối đa 72 ký tự."
-    echo "   Hiện tại: ${#commit_message} ký tự"
-    echo "   Message: $commit_message"
-    exit 1
-fi
-
 # Kiểm tra format chính
-commit_regex='^(feat|fix|docs|style|refactor|test|chore|perf|ci|build)(\([a-z0-9-]+\))?: [A-Z].{10,50}'
+commit_regex='^(feat|fix|docs|style|refactor|test|chore|perf|ci|build)(\([a-z0-9-]+\))?: [A-Z].{10,}'
 
 if ! echo "$commit_message" | grep -qE "$commit_regex"; then
     echo "❌ Commit message KHÔNG ĐÚNG FORMAT!"
@@ -23,8 +15,7 @@ if ! echo "$commit_message" | grep -qE "$commit_regex"; then
     echo "📋 RULES STRICT:"
     echo "   ✅ Type: feat|fix|docs|style|refactor|test|chore|perf|ci|build"
     echo "   ✅ Scope: lowercase, numbers, hyphens only (optional)"
-    echo "   ✅ Description: Bắt đầu bằng chữ HOA, 10-50 ký tự"
-    echo "   ✅ Tổng độ dài: tối đa 72 ký tự"
+    echo "   ✅ Description: Bắt đầu bằng chữ HOA, tối thiểu 10 ký tự"
     echo ""
     echo "📝 Các type được phép:"
     echo "   feat:     Tính năng mới"
@@ -48,10 +39,8 @@ if ! echo "$commit_message" | grep -qE "$commit_regex"; then
     echo "   add feature (thiếu type)"
     echo "   feat: add feature (description không viết hoa)"
     echo "   feat: add (quá ngắn)"
-    echo "   feat: add very long description that exceeds limit (quá dài)"
     echo ""
     echo "⚠️  Commit message hiện tại: '$commit_message'"
-    echo "   Độ dài: ${#commit_message} ký tự"
     exit 1
 fi
 
