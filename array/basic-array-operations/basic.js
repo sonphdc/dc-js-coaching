@@ -1,0 +1,16 @@
+// let arr = [1, 2, 3, 4, 5];
+// console.log("Initial array:", arr);
+//
+// // 1. Add 6 to the end using push()
+// console.log("After push(6):", arr); // [1, 2, 3, 4, 5, 6]
+//
+// // 2. Remove the first element using shift()
+// console.log("After shift():", arr, "Removed:", removed); // [2, 3, 4, 5, 6]
+//
+// // 3. Add 0 to the beginning using unshift()
+// console.log("After unshift(0):", arr); // [0, 2, 3, 4, 5, 6]
+//
+// // 4. Remove the last element using pop()
+// console.log("After pop():", arr, "Removed:", popped); // [0, 2, 3, 4, 5]
+//
+// console.log("Final length:", arr.length); // 5
