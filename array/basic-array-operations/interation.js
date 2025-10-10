@@ -1,4 +1,4 @@
-const numbers = [1, 2, 3, 4, 5];
+// const numbers = [1, 2, 3, 4, 5];
 
 // // 1. Use forEach() to log each number multiplied by 2
 // console.log("Numbers multiplied by 2:");

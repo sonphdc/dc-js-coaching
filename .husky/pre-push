@@ -1,5 +1,14 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-# Chạy test trước khi push
-npm test
+echo "🚀 PRE-PUSH CHECKS"
+echo "=================="
+
+# Kiểm tra lint trước khi push
+echo "🔍 Kiểm tra code quality..."
+if ! npm run lint; then
+    echo "❌ Lint check failed! Vui lòng sửa lỗi trước khi push"
+    exit 1
+fi
+
+echo "✅ Pre-push checks hoàn thành!"

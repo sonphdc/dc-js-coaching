@@ -1,9 +1,9 @@
-const transactions = [
-    { type: 'deposit', amount: 100, date: '2023-01-01' },
-    { type: 'withdrawal', amount: 50, date: '2023-01-02' },
-    { type: 'deposit', amount: 200, date: '2023-01-03' },
-    { type: 'withdrawal', amount: 75, date: '2023-01-04' }
-];
+// const transactions = [
+//   { type: 'deposit', amount: 100, date: '2023-01-01' },
+//   { type: 'withdrawal', amount: 50, date: '2023-01-02' },
+//   { type: 'deposit', amount: 200, date: '2023-01-03' },
+//   { type: 'withdrawal', amount: 75, date: '2023-01-04' }
+// ];
 
 // // 1. Calculate final balance
 // console.log("Final balance:", finalBalance); // 175

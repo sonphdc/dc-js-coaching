@@ -1,9 +1,9 @@
-const inventory = [
-    { product: 'laptop', price: 999, inStock: true },
-    { product: 'phone', price: 599, inStock: false },
-    { product: 'tablet', price: 399, inStock: true },
-    { product: 'watch', price: 199, inStock: true }
-];
+// const inventory = [
+//   { product: 'laptop', price: 999, inStock: true },
+//   { product: 'phone', price: 599, inStock: false },
+//   { product: 'tablet', price: 399, inStock: true },
+//   { product: 'watch', price: 199, inStock: true }
+// ];
 
 // 1. Filter products that are in stock
 // const inStockProducts

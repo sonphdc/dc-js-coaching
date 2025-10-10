@@ -1,4 +1,4 @@
-const data = [1, [2, 3], [4, [5, 6]], 7];
+// const data = [1, [2, 3], [4, [5, 6]], 7];
 
 // 1. Use flat() to flatten one level
 // console.log("Flattened one level:", flattenedOne); // [1, 2, 3, 4, [5, 6], 7]

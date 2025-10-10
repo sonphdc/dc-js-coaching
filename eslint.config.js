@@ -42,4 +42,12 @@ module.exports = [
       'max-len': 'off', // Prettier sẽ handle
     },
   },
+  // Cấu hình riêng cho thư mục array (coaching examples)
+  {
+    files: ['array/**/*.js'],
+    rules: {
+      'no-unused-vars': 'warn', // Cho phép unused vars trong examples
+      'no-console': 'off', // Cho phép console.log trong examples
+    },
+  },
 ];

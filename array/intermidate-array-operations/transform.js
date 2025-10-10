@@ -1,9 +1,9 @@
-const students = [
-    { name: 'Alice', age: 20, grade: 85 },
-    { name: 'Bob', age: 22, grade: 92 },
-    { name: 'Charlie', age: 19, grade: 78 },
-    { name: 'Diana', age: 21, grade: 88 }
-];
+// const students = [
+//   { name: 'Alice', age: 20, grade: 85 },
+//   { name: 'Bob', age: 22, grade: 92 },
+//   { name: 'Charlie', age: 19, grade: 78 },
+//   { name: 'Diana', age: 21, grade: 88 }
+// ];
 
 // // 1. Use map() to create an array of student names only
 // console.log("Student names:", names); // ['Alice', 'Bob', 'Charlie', 'Diana']

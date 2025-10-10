@@ -1,4 +1,4 @@
-const fruits = ['apple', 'banana', 'orange', 'grape', 'apple'];
+// const fruits = ['apple', 'banana', 'orange', 'grape', 'apple'];
 
 // // 1. Find the index of 'orange' using indexOf()
 // console.log("Index of 'orange':", orangeIndex); // 2
